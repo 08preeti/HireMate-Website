@@ -1,0 +1,46 @@
+{
+  "short_name": "HireMate",
+  "name": "HireMate — Find Daily Work",
+  "description": "Find daily wage work near you. Cook, Driver, Plumber, Electrician and more.",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#006491",
+  "background_color": "#006491",
+  "categories": ["business", "productivity"],
+  "lang": "hi",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Find Jobs",
+      "short_name": "Jobs",
+      "url": "/jobs",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Suggestions",
+      "short_name": "AI",
+      "url": "/ai-suggestions",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    }
+  ]
+}

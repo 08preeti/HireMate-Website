@@ -1,0 +1,36 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import Header from "@/components/layout/Header";
+import BottomNav from "@/components/layout/BottomNav";
+import WorkerShell from "@/components/layout/WorkerShell";
+import { useAuth } from "@/context/AuthContext";
+import { isStandalonePath } from "@/config/routes";
+
+// "/admin" is the separate Super Admin portal: it brings its own shell and no Worker/Employer chrome.
+const BARE_PATHS = ["/navigate", "/onboarding", "/admin", "/account-suspended"];
+
+export default function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const { role } = useAuth();
+
+  const isBare = BARE_PATHS.some((p) => pathname.startsWith(p));
+  const useWorkerShell = role === "worker" && !isStandalonePath(pathname);
+
+  return (
+    <>
+      {isBare ? (
+        <>{children}</>
+      ) : useWorkerShell ? (
+        <WorkerShell>{children}</WorkerShell>
+      ) : (
+        <>
+          <Header />
+          {children}
+          <BottomNav />
+        </>
+      )}
+    </>
+  );
+}
