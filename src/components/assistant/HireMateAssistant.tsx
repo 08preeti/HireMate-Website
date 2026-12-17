@@ -2,23 +2,24 @@
 
 import React from "react";
 import { useAssistant } from "../../context/AssistantContext";
-import { useAuth } from "../../context/AuthContext";
-import { usePlatformSettings } from "../../context/PlatformSettingsContext";
 import { AssistantOrb } from "./AssistantOrb";
 import { AssistantHUD } from "./AssistantHUD";
+import { WakeIndicator } from "./WakeIndicator";
 
+// The one JARVIS for every role. Which role it serves (Worker, Employer, or Admin on /admin/*) and whether
+// it is shown at all is decided in AssistantContext, from the route plus the matching auth context.
 export function HireMateAssistant() {
-  const { authenticated } = useAuth();
-  const { isOpen, orbState, toggleAssistant } = useAssistant();
-  const { jarvisEnabled } = usePlatformSettings();
+  const { isOpen, orbState, toggleAssistant, isAvailable } = useAssistant();
 
-  // JARVIS switched off in Admin Settings (or platform in maintenance): no orb, no panel.
-  if (!authenticated || !jarvisEnabled) return null;
+  // Signed out, JARVIS switched off for Workers / Employers in Admin Settings, or the admin session is
+  // still loading: no orb, no panel.
+  if (!isAvailable) return null;
 
   return (
     <>
       {/* ── Fixed Bottom-Right Floating AI Orb ── */}
       <div className="fixed bottom-20 right-3.5 sm:right-6 lg:bottom-6 z-[950] flex items-center gap-2 group">
+        <WakeIndicator />
         <AssistantOrb
           state={orbState}
           size={42}
